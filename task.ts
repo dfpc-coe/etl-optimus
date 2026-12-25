@@ -3,9 +3,16 @@ import type { Event, NamedSchema } from '@tak-ps/etl';
 import ETL, { SchemaType, handler as internal, local, DataFlowType, InvocationType, SubmitFeatureCollection } from '@tak-ps/etl';
 import { fetch } from '@tak-ps/etl';
 
+const DEFAULT_TYPE = 'a-h-G';
+
 const InputSchema = Type.Object({
     OptimusClientID: Type.String(),
     OptimusAPIToken: Type.String(),
+    Type: Type.String({
+        'default': DEFAULT_TYPE,
+        '@widget': 'type',
+        'description': 'MIL-STD-2525E Symbol ID or CoT type every device is submitted with'
+    }),
     DEBUG: Type.Boolean({
         default: false,
         description: 'Print results in logs'
@@ -100,7 +107,7 @@ export default class Task extends ETL {
                     id: String(position.deviceId),
                     type: 'Feature',
                     properties: {
-                        type: 'a-h-G',
+                        type: env.Type || DEFAULT_TYPE,
                         how: 'm-g',
                         callsign: device.description || 'Optimus',
                         speed: position.speed * 0.277778,

@@ -10,11 +10,17 @@
 
 ## Version History
 
+### Pending Release
+
+### v1.22.0 - 2026-12-25
+
+- :arrow_up: Update `@tak-ps/node-safeurl` to v1.11.0 - guards the connect address against DNS rebinding and drops credential headers on a cross-origin redirect
+- :rocket: Pass the tag name to the release workflow through the environment & add a `.dockerignore`
+- :tada: Add `Type` environment input, rendered with the 2525E type picker via `@widget`, to set the symbol devices are submitted with
+
 ### v1.21.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
 
 ### v1.20.0
 
@@ -30,9 +36,6 @@
 ### v1.18.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
-
 - :rocket: Submit positions as the named `position` schema to the `/connection/:connection/submit` API instead of the legacy `/layer/:layer/cot` API
 - :arrow_up: Update `@tak-ps/etl` to `10.21.0`
 
@@ -116,4 +119,3 @@
 ### v1.0.0
 
 - :rocket: Initial Approach
-
